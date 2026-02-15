@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-800 p-4 transition-all duration-700">
+
+  <div class="backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-3xl w-full max-w-6xl p-8 text-white relative">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-bold">🌦 Weather Dashboard</h1>
+      <button id="unitToggle" class="bg-white/20 px-4 py-2 rounded-xl hover:bg-white/30 transition">
+        °C / °F
+      </button>
+    </div>
+
+    <!-- ERROR -->
+    <div id="errorBox" class="hidden bg-red-500 p-3 rounded-xl mb-4 text-center"></div>
+
+    <!-- SEARCH -->
+    <div class="flex gap-4 mb-6 relative">
+      <input id="cityInput" type="text" placeholder="Search city..."
+        class="flex-1 px-4 py-3 rounded-xl bg-white/20 placeholder-white text-white outline-none">
+
+      <button id="searchBtn" class="bg-green-500 px-6 rounded-xl hover:bg-green-600 transition">
+        Search
+      </button>
+
+      <button id="locationBtn" class="bg-blue-500 px-6 rounded-xl hover:bg-blue-600 transition">
+        📍
+      </button>
+
+      <div id="recentDropdown"
+        class="absolute top-full left-0 w-full bg-white/20 backdrop-blur rounded-xl hidden z-20 mt-1 max-h-40 overflow-y-auto">
+      </div>
+    </div>
+
+    <!-- CURRENT WEATHER -->
+    <div class="grid md:grid-cols-2 gap-8 items-center mb-10">
+
+      <div>
+        <h2 id="cityName" class="text-3xl font-semibold"></h2>
+        <p id="date" class="opacity-80"></p>
+
+        <div class="flex items-center gap-6 mt-4">
+          <img id="weatherIcon" src="" alt="Weather Icon" class="w-24">
+
+          <div>
+            <div id="temperature"
+              class="text-7xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            </div>
+
+            <div>💧 Humidity: <span id="humidity"></span></div>
+            <div>💨 Wind: <span id="wind"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hourlyContainer" class="flex gap-4 overflow-x-auto pb-4"></div>
+
+    </div>
+
+    <!-- FORECAST -->
+    <h3 class="text-2xl mb-4">5-Day Forecast</h3>
+    <div id="forecastContainer" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
